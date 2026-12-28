@@ -1,0 +1,11 @@
+<body style="margin:0"><canvas id="c" width="1600" height="1500"></canvas><script type="module">
+import {rick} from './rick_beard.js'; await import('./rick_ext.js').catch(()=>{});
+const f=new FontFace('Lilita','url(LilitaOne.ttf)');await f.load();document.fonts.add(f);
+const g=document.getElementById('c').getContext('2d');g.fillStyle='#f3d9b1';g.fillRect(0,0,1600,1500);
+const A={outfit:'trench',top:'#2f7a6b',shirt:'#f4ead2',hairStyle:'bald',hair:'#e9e6df',beard:'#eeeae2',beardLen:1.6,moustache:'#e2ded6'};
+const B={outfit:'overalls',top:'#c0392b',pants:'#4a5a80',hat:'cap',hatCol:'#3d6b45',beard:'#b5652b',beardLen:1.35,moustache:'#9d5222'};
+const draw=(o,x,y,k,opts)=>{g.save();g.translate(x,y);g.scale(k,k);rick(g,o,{weight:1.3,...opts});g.restore();};
+for(const[o,y,name]of[[A,690,'GRANDPA BIRBAL'],[B,1420,'MINER BHOLA']]){
+ [['grin','hip','wave'],['sly','chin','hang'],['shock','up','up'],['angry','cross','cross']].forEach(([expr,L,R],i)=>draw(o,200+i*400,y,.78,{expr,L,R}));
+ g.fillStyle='#2e211d';g.font='56px Lilita';g.fillText(name,30,y-625);}
+window.ready=true;</script>
